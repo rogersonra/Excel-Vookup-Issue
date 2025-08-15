@@ -1,1 +1,14 @@
-⁤
+Problem:  Trying to do a VLookup on a column the contains values such as 1, 2, 3  , 4    ,A5, A6.
+          The values in the column you are trying to look up in contain values such as 1, 2  , 3, 4    ,A5, A6.
+          TRIM only works for some rows and VALUE() only works for some rows.
+          
+Solution: Use XLookup
+          =IFERROR(
+             XLOOKUP(
+               IFERROR(VALUE(TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))), TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))),
+               IFERROR(VALUE(TRIM(CLEAN(SUBSTITUTE(Sheet1!$A$2:$A$21,CHAR(160)," ")))), TRIM(CLEAN(SUBSTITUTE(Sheet1!$A$2:$A$21,CHAR(160)," ")))),
+                 Sheet1!$B$2:$B$21,
+               ""
+             ),
+            "")
+
